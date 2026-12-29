@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-29T13:00:00Z",
+  "update": {
+    "enabled": false,
+    "minimumVersionCode": 0,
+    "latestVersion": "",
+    "title": "Yeni sürüm hazır",
+    "body": "Daha akıcı yayın, yeni özellikler ve iyileştirmeler için Google Play'den güncelle."
+  },
+  "notices": []
+}
