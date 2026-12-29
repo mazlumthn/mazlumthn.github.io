@@ -1,0 +1,34 @@
+name: Kürtçe Radyo • Otomatik katalog denetimi
+on:
+  schedule:
+    - cron: '17 2,14 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'kurdi-admin/autopilot.py'
+      - '.github/workflows/kurdi-autopilot.yml'
+permissions:
+  contents: write
+concurrency:
+  group: kurdi-catalog-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dizin metaverilerini denetle
+        run: python3 kurdi-admin/autopilot.py
+      - name: Yalnızca denetim raporunu kaydet
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -f kurdi-admin/autopilot.json ]; then
+            git add kurdi-admin/autopilot.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'Kürtçe Radyo: otomatik dizin denetimi'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
